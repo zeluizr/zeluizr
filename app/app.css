@@ -11,7 +11,9 @@
   --zr-suave: rgb(255 255 255 / 0.68);
   --zr-linea: rgb(255 255 255 / 0.14);
   --zr-borde: rgb(255 255 255 / 0.24);
-  --zr-enlace: #8ccae8;
+  /* Paleta Flor do Deserto: o acento Flor para fundo escuro, dos tokens. */
+  --zr-enlace: var(--p-flor-noche);
+  --zr-enlace-hover: var(--p-flor-noche-hover);
 }
 
 *,
@@ -44,6 +46,9 @@ a {
   color: var(--zr-enlace);
   text-underline-offset: 3px;
 }
+a:hover {
+  color: var(--zr-enlace-hover);
+}
 a:focus-visible,
 summary:focus-visible {
   outline: 3px solid var(--zr-enlace);
@@ -53,13 +58,13 @@ summary:focus-visible {
 
 /* ---------- fundo: do céu ao horizonte ----------
    O fundo acompanha a rolagem, como quem baixa os olhos do céu até a terra num fim de tarde
-   em Pichilemu: o sol já passou para o outro lado do globo e deixa uma luz clara e azulada
-   no horizonte, mas as estrelas já apareceram. Os ladrilhos ficam no chão. */
+   em Pichilemu: o sol já passou para o outro lado do globo e deixa uma luz clara no
+   horizonte, nos tons da Flor do Deserto, mas as estrelas já apareceram. Os ladrilhos ficam no chão. */
 :root {
   --zr-azul-profundo: #0b1628;
-  --zr-azul-noche: #122444;
-  --zr-azul-tarde: #1d375c;
-  --zr-horizonte: #2b4b73;
+  --zr-azul-noche: #1a1d3d;
+  --zr-azul-tarde: var(--p-flor-900);
+  --zr-horizonte: #3a315d;
 }
 html {
   background: linear-gradient(
@@ -126,7 +131,7 @@ body::after {
   height: min(540px, 70vh);
   background:
     url("./assets/ladrillos.svg") right bottom / auto 100% no-repeat,
-    radial-gradient(ellipse 110% 55% at 50% 125%, rgb(176 210 238 / 0.32), transparent 72%);
+    radial-gradient(ellipse 110% 55% at 50% 125%, rgb(205 182 245 / 0.3), transparent 72%);
   -webkit-mask-image: linear-gradient(to top, #000 35%, transparent);
   mask-image: linear-gradient(to top, #000 35%, transparent);
   pointer-events: none;
@@ -208,6 +213,7 @@ body::after {
   text-decoration: none;
 }
 .enlaces a:hover {
+  color: var(--zr-enlace-hover);
   text-decoration: underline;
 }
 
