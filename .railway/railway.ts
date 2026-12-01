@@ -16,6 +16,12 @@ export default defineRailway(() => {
     start: "pnpm start",
     healthcheck: "/healthz",
     healthcheckTimeout: 120,
+    // Os domínios que existem no painel (porta 8080, a do PORT): um apply sem eles pode tirá-los.
+    // www redireciona para zeluizr.com pela regra do Cloudflare.
+    domains: [
+      { domain: "zeluizr.com", port: 8080 },
+      { domain: "www.zeluizr.com", port: 8080 },
+    ],
   });
 
   return project("commente.me", {
