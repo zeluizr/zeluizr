@@ -99,9 +99,12 @@ body::after {
   flex-direction: column;
   gap: var(--s-6);
 }
-.monograma {
+.avatar {
+  display: block;
   width: 64px;
   height: 64px;
+  border-radius: var(--r-panel);
+  object-fit: cover;
 }
 .encabezado-texto {
   display: flex;
@@ -112,6 +115,10 @@ body::after {
   font-size: 36px;
   line-height: 42px;
   font-weight: 700;
+}
+.bio {
+  font-size: 17px;
+  line-height: 24px;
 }
 .bajada {
   color: var(--zr-suave);
@@ -278,9 +285,12 @@ body::after {
   .contenido {
     gap: 40px;
   }
-  .monograma {
+  .avatar {
     width: 48px;
     height: 48px;
+  }
+  .bio {
+    font-size: 15px;
   }
   .encabezado h1 {
     font-size: 26px;

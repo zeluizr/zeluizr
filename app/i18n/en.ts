@@ -12,7 +12,11 @@ export const en: Contenido = {
     jobTitle: "Co-founder and Chief Architect",
     knowsAbout: ["E-commerce", "VTEX", "Shopify", "Adobe Commerce", "Tiendanube", "Software architecture"],
   },
-  encabezado: { bajada: "Co-founder and Chief Architect at commente.me · Santiago, Chile" },
+  encabezado: {
+    bajada: "Co-founder and Chief Architect at commente.me · Santiago, Chile",
+    bio: "Programmer by profession. Systems builder by nature.",
+    avatarAlt: "Photo of José Luiz Rodrigues",
+  },
   secciones: {
     perfil: "Profile",
     experiencia: "Experience",

@@ -12,7 +12,8 @@ export type Contenido = {
   lang: string;
   ogLocale: string;
   meta: { title: string; description: string; imageAlt: string; jobTitle: string; knowsAbout: string[] };
-  encabezado: { bajada: string };
+  /** A bio do GitHub; null usa a do perfil (espanhol). */
+  encabezado: { bajada: string; bio: string | null; avatarAlt: string };
   secciones: {
     perfil: string;
     experiencia: string;

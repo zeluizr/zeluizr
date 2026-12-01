@@ -1,8 +1,8 @@
 import type { Contenido } from "./tipo";
 
-/** Português (Brasil e Portugal), traduzido do espanhol. */
+/** Português do Brasil, traduzido do espanhol. */
 export const pt: Contenido = {
-  lang: "pt",
+  lang: "pt-BR",
   ogLocale: "pt_BR",
   meta: {
     title: "José Luiz Rodrigues · Cofounder e Chief Architect da commente.me",
@@ -12,7 +12,11 @@ export const pt: Contenido = {
     jobTitle: "Cofounder e Chief Architect",
     knowsAbout: ["E-commerce", "VTEX", "Shopify", "Adobe Commerce", "Nuvemshop", "Arquitetura de software"],
   },
-  encabezado: { bajada: "Cofounder e Chief Architect da commente.me · Santiago do Chile" },
+  encabezado: {
+    bajada: "Cofounder e Chief Architect da commente.me · Santiago do Chile",
+    bio: "Programador por profissão. Construtor de sistemas por natureza.",
+    avatarAlt: "Foto de José Luiz Rodrigues",
+  },
   secciones: {
     perfil: "Perfil",
     experiencia: "Experiência",

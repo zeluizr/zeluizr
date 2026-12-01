@@ -1,12 +1,12 @@
 import { Fragment } from "react";
 import { Icon } from "@zeluizr/icons/react";
 import { ecosistema } from "../data";
-import { IDIOMAS, type Codigo } from "../i18n";
+import { IDIOMAS, contenido } from "../i18n";
 import type { Contenido } from "../i18n/tipo";
 
 /** Pé comum aos sites pessoais (página 90): «Parte de» as três marcas e o seletor de idioma. */
 export function Pie({ t }: { t: Contenido }) {
-  const actual = t.lang as Codigo;
+  const actual = IDIOMAS.find((i) => contenido(i.codigo).lang === t.lang)!.codigo;
   const nombreActual = IDIOMAS.find((i) => i.codigo === actual)!.nombre;
   return (
     <footer className="pie">
@@ -30,8 +30,8 @@ export function Pie({ t }: { t: Contenido }) {
             <li key={idioma.codigo}>
               <a
                 href={`/idioma/${idioma.codigo}`}
-                hrefLang={idioma.codigo}
-                lang={idioma.codigo}
+                hrefLang={contenido(idioma.codigo).lang}
+                lang={contenido(idioma.codigo).lang}
                 aria-current={idioma.codigo === actual ? "true" : undefined}
               >
                 {idioma.nombre}

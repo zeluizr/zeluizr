@@ -32,14 +32,14 @@ export function headers() {
 
 export function meta({ data }: Route.MetaArgs) {
   const t = contenido(data?.codigo ?? "es");
-  const url = urlDe(IDIOMAS.find((i) => i.codigo === t.lang)!.ruta);
+  const url = urlDe(IDIOMAS.find((i) => i.codigo === (data?.codigo ?? "es"))!.ruta);
   return [
     { title: t.meta.title },
     { name: "description", content: t.meta.description },
     { name: "author", content: persona.nombre },
     { name: "robots", content: "index, follow" },
     { tagName: "link", rel: "canonical", href: url },
-    ...IDIOMAS.map((i) => ({ tagName: "link", rel: "alternate", hrefLang: i.codigo, href: urlDe(i.ruta) })),
+    ...IDIOMAS.map((i) => ({ tagName: "link", rel: "alternate", hrefLang: contenido(i.codigo).lang, href: urlDe(i.ruta) })),
     { tagName: "link", rel: "alternate", hrefLang: "x-default", href: SITE },
     { property: "og:type", content: "profile" },
     { property: "og:site_name", content: persona.nombre },
@@ -47,7 +47,7 @@ export function meta({ data }: Route.MetaArgs) {
     { property: "og:description", content: t.meta.description },
     { property: "og:url", content: url },
     { property: "og:locale", content: t.ogLocale },
-    ...IDIOMAS.filter((i) => i.codigo !== t.lang).map((i) => ({
+    ...IDIOMAS.filter((i) => i.codigo !== (data?.codigo ?? "es")).map((i) => ({
       property: "og:locale:alternate",
       content: contenido(i.codigo).ogLocale,
     })),
