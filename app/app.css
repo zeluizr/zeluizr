@@ -85,11 +85,15 @@ body::after {
   flex-direction: column;
   gap: 56px;
   width: min(880px, 100% - 40px);
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0 auto;
-  padding-block: 120px 380px;
+  padding-block: 120px 48px;
 }
+/* O conteúdo ocupa o espaço que sobra: o pé fica sempre no fim, sem vão embaixo. */
 .contenido {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 56px;
 }
@@ -280,7 +284,7 @@ body::after {
   .hoja {
     gap: 40px;
     width: calc(100% - 40px);
-    padding-block: 48px 220px;
+    padding-block: 48px 32px;
   }
   .contenido {
     gap: 40px;
