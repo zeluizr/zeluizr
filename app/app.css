@@ -52,23 +52,23 @@ summary:focus-visible {
 }
 
 /* ---------- fundo: do céu ao horizonte ----------
-   O fundo acompanha a rolagem, como quem baixa os olhos do céu do Atacama até a terra:
-   no alto a noite com estrelas; descendo, o azul profundo, o violeta e, atrás do pé, o
-   azul do horizonte logo depois do pôr do sol, já anoitecendo. Os ladrilhos ficam no chão. */
+   O fundo acompanha a rolagem, como quem baixa os olhos do céu até a terra num fim de tarde
+   em Pichilemu: o sol já passou para o outro lado do globo e deixa uma luz clara e azulada
+   no horizonte, mas as estrelas já apareceram. Os ladrilhos ficam no chão. */
 :root {
   --zr-azul-profundo: #0b1628;
-  --zr-violeta: #111f3a;
-  --zr-crepusculo: #18294a;
-  --zr-horizonte: #22365a;
+  --zr-azul-noche: #122444;
+  --zr-azul-tarde: #1d375c;
+  --zr-horizonte: #2b4b73;
 }
 html {
   background: linear-gradient(
     to bottom,
     var(--zr-noche) 0%,
-    var(--zr-noche) 35%,
-    var(--zr-azul-profundo) 62%,
-    var(--zr-violeta) 80%,
-    var(--zr-crepusculo) 92%,
+    var(--zr-noche) 28%,
+    var(--zr-azul-profundo) 50%,
+    var(--zr-azul-noche) 70%,
+    var(--zr-azul-tarde) 86%,
     var(--zr-horizonte) 100%
   );
 }
@@ -84,8 +84,8 @@ body::before {
   inset: 0;
   z-index: -1;
   background: url("./assets/cielo.svg") center top / 100% auto repeat-y;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 85%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 85%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, rgb(0 0 0 / 0.35) 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 45%, rgb(0 0 0 / 0.35) 100%);
   pointer-events: none;
 }
 /* Paralaxe: o céu fica na janela e sobe mais devagar que o conteúdo, apagando-se à medida
@@ -112,10 +112,10 @@ body::before {
   }
   to {
     transform: translateY(-30vh);
-    opacity: 0.12;
+    opacity: 0.4;
   }
 }
-/* O chão: ladrilhos e o brilho azul do horizonte atrás do pé. */
+/* O chão: ladrilhos e a luz clara que o sol, já do outro lado, ainda joga no horizonte. */
 body::after {
   content: "";
   position: absolute;
@@ -126,7 +126,7 @@ body::after {
   height: min(540px, 70vh);
   background:
     url("./assets/ladrillos.svg") right bottom / auto 100% no-repeat,
-    radial-gradient(ellipse 90% 60% at 60% 100%, rgb(70 110 160 / 0.28), transparent 70%);
+    radial-gradient(ellipse 110% 55% at 50% 125%, rgb(176 210 238 / 0.32), transparent 72%);
   -webkit-mask-image: linear-gradient(to top, #000 35%, transparent);
   mask-image: linear-gradient(to top, #000 35%, transparent);
   pointer-events: none;
