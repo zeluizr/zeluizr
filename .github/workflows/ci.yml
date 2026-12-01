@@ -29,7 +29,10 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
+      # Os pacotes @zeluizr são privados no npm: o .npmrc lê o token do segredo NPM_TOKEN.
       - run: pnpm install --frozen-lockfile
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
       - run: pnpm typecheck
       - run: pnpm build
         env:
