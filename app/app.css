@@ -52,26 +52,70 @@ summary:focus-visible {
 }
 
 /* ---------- fundo: do céu ao horizonte ----------
-   O fundo rola com a página, como quem baixa os olhos do céu do Atacama até o horizonte:
-   estrelas no alto que vão sumindo, o azul da noite clareando embaixo e os ladrilhos
-   atrás do pé. */
+   O fundo acompanha a rolagem, como quem baixa os olhos do céu do Atacama até a terra:
+   no alto a noite com estrelas; descendo, o azul profundo, o violeta e, atrás do pé, o
+   último calor do horizonte, já quase anoitecendo. Os ladrilhos ficam no chão. */
+:root {
+  --zr-azul-profundo: #0d1830;
+  --zr-violeta: #21173a;
+  --zr-crepusculo: #3d2140;
+  --zr-horizonte: #5e2f36;
+}
 html {
-  background: linear-gradient(to bottom, var(--zr-noche) 0%, var(--zr-noche) 45%, #0a1622 100%);
+  background: linear-gradient(
+    to bottom,
+    var(--zr-noche) 0%,
+    var(--zr-noche) 35%,
+    var(--zr-azul-profundo) 62%,
+    var(--zr-violeta) 80%,
+    var(--zr-crepusculo) 92%,
+    var(--zr-horizonte) 100%
+  );
 }
 body {
   position: relative;
   min-height: 100vh;
 }
+/* Estrelas: sem suporte a animação por rolagem, ficam presas ao alto da página e somem
+   descendo. */
 body::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background: url("./assets/cielo.svg") center top / 100% auto repeat-y;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 92%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 92%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 85%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 85%);
   pointer-events: none;
 }
+/* Paralaxe: o céu fica na janela e sobe mais devagar que o conteúdo, apagando-se à medida
+   que o olhar chega à terra. Só CSS (animation-timeline); com movimento reduzido, não. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    body::before {
+      position: fixed;
+      inset: -10vh 0 auto;
+      height: 140vh;
+      background-size: cover;
+      background-repeat: no-repeat;
+      -webkit-mask-image: none;
+      mask-image: none;
+      animation: cielo-baja linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes cielo-baja {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-30vh);
+    opacity: 0.12;
+  }
+}
+/* O chão: ladrilhos e o brilho quente do horizonte atrás do pé. */
 body::after {
   content: "";
   position: absolute;
@@ -82,7 +126,7 @@ body::after {
   height: min(540px, 70vh);
   background:
     url("./assets/ladrillos.svg") right bottom / auto 100% no-repeat,
-    radial-gradient(ellipse 80% 70% at 70% 100%, rgb(13 27 42 / 0.9), transparent 70%);
+    radial-gradient(ellipse 90% 60% at 60% 100%, rgb(122 64 52 / 0.45), transparent 70%);
   -webkit-mask-image: linear-gradient(to top, #000 35%, transparent);
   mask-image: linear-gradient(to top, #000 35%, transparent);
   pointer-events: none;
