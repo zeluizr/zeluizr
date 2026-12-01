@@ -19,9 +19,6 @@
 *::after {
   box-sizing: border-box;
 }
-html {
-  background: var(--zr-noche);
-}
 body {
   margin: 0;
   color: var(--zr-texto);
@@ -54,28 +51,40 @@ summary:focus-visible {
   border-radius: 2px;
 }
 
-/* ---------- fundo fixo ---------- */
+/* ---------- fundo: do céu ao horizonte ----------
+   O fundo rola com a página, como quem baixa os olhos do céu do Atacama até o horizonte:
+   estrelas no alto que vão sumindo, o azul da noite clareando embaixo e os ladrilhos
+   atrás do pé. */
+html {
+  background: linear-gradient(to bottom, var(--zr-noche) 0%, var(--zr-noche) 45%, #0a1622 100%);
+}
+body {
+  position: relative;
+  min-height: 100vh;
+}
 body::before {
   content: "";
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    radial-gradient(ellipse 60% 50% at 100% 100%, rgb(13 27 42 / 0.55), transparent 70%),
-    url("./assets/cielo.svg") center / cover no-repeat,
-    var(--zr-noche);
+  background: url("./assets/cielo.svg") center top / 100% auto repeat-y;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 92%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 92%);
+  pointer-events: none;
 }
 body::after {
   content: "";
-  position: fixed;
+  position: absolute;
+  left: 0;
   right: 0;
   bottom: 0;
   z-index: -1;
-  width: min(960px, 100vw);
-  aspect-ratio: 960 / 540;
-  background: url("./assets/ladrillos.svg") right bottom / contain no-repeat;
-  -webkit-mask-image: linear-gradient(to left, #000 30%, transparent);
-  mask-image: linear-gradient(to left, #000 30%, transparent);
+  height: min(540px, 70vh);
+  background:
+    url("./assets/ladrillos.svg") right bottom / auto 100% no-repeat,
+    radial-gradient(ellipse 80% 70% at 70% 100%, rgb(13 27 42 / 0.9), transparent 70%);
+  -webkit-mask-image: linear-gradient(to top, #000 35%, transparent);
+  mask-image: linear-gradient(to top, #000 35%, transparent);
   pointer-events: none;
 }
 
@@ -103,10 +112,17 @@ body::after {
   flex-direction: column;
   gap: var(--s-6);
 }
+/* Avatar ao lado do nome. */
+.identidad {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+}
 .avatar {
   display: block;
-  width: 64px;
-  height: 64px;
+  flex: none;
+  width: 96px;
+  height: 96px;
   border-radius: var(--r-panel);
   object-fit: cover;
 }
@@ -135,6 +151,15 @@ body::after {
   gap: var(--s-2) var(--s-4);
   font-weight: 500;
 }
+.enlaces li,
+.enlaces a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.enlaces > li > svg {
+  color: var(--zr-enlace);
+}
 .enlaces a {
   text-decoration: none;
 }
@@ -150,6 +175,10 @@ body::after {
   border-top: 1px solid var(--zr-linea);
 }
 .seccion h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  align-self: start;
   color: var(--zr-suave);
   font-size: 12px;
   line-height: 24px;
@@ -159,6 +188,28 @@ body::after {
 }
 .seccion-contenido {
   color: var(--zr-suave);
+}
+.seccion h2 svg {
+  flex: none;
+  color: var(--zr-enlace);
+}
+.proyectos-iconos {
+  display: flex;
+  gap: var(--s-3);
+  margin-bottom: var(--s-3);
+  color: var(--zr-enlace);
+}
+.proyectos-iconos li {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--zr-linea);
+  border-radius: var(--r-control);
+  transition: border-color var(--movimiento-normal);
+}
+.proyectos-iconos li:hover {
+  border-color: var(--zr-borde);
 }
 .perfil {
   color: var(--zr-texto);
@@ -289,9 +340,12 @@ body::after {
   .contenido {
     gap: 40px;
   }
+  .identidad {
+    gap: var(--s-4);
+  }
   .avatar {
-    width: 48px;
-    height: 48px;
+    width: 64px;
+    height: 64px;
   }
   .bio {
     font-size: 15px;
