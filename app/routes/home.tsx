@@ -6,6 +6,8 @@ import { persona } from "../data";
 import { IDIOMAS, codigoDeRuta, contenido, redireccionInicial } from "../i18n";
 
 const SITE = "https://zeluizr.com";
+/** Quadro 90.5 do Figma (Open Graph), exportado em JPEG para caber no limite do WhatsApp. */
+const OG_IMAGE = `${SITE}/og-zeluizr.jpg`;
 const urlDe = (ruta: string) => (ruta === "/" ? SITE : `${SITE}${ruta}`);
 
 /**
@@ -51,11 +53,19 @@ export function meta({ data }: Route.MetaArgs) {
       property: "og:locale:alternate",
       content: contenido(i.codigo).ogLocale,
     })),
+    { property: "og:image", content: OG_IMAGE },
+    { property: "og:image:secure_url", content: OG_IMAGE },
+    { property: "og:image:type", content: "image/jpeg" },
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "630" },
+    { property: "og:image:alt", content: t.meta.imageAlt },
     { property: "profile:first_name", content: "José Luiz" },
     { property: "profile:last_name", content: "Rodrigues" },
-    { name: "twitter:card", content: "summary" },
+    { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: t.meta.title },
     { name: "twitter:description", content: t.meta.description },
+    { name: "twitter:image", content: OG_IMAGE },
+    { name: "twitter:image:alt", content: t.meta.imageAlt },
     {
       "script:ld+json": {
         "@context": "https://schema.org",
@@ -63,6 +73,7 @@ export function meta({ data }: Route.MetaArgs) {
         name: persona.nombre,
         jobTitle: t.meta.jobTitle,
         url,
+        image: OG_IMAGE,
         description: t.meta.description,
         sameAs: [persona.github, persona.linkedin, "https://www.commente.me"].filter(Boolean),
         address: { "@type": "PostalAddress", addressLocality: "Santiago", addressCountry: "CL" },
