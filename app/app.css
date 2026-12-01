@@ -1,0 +1,302 @@
+@import "@zeluizr/tokens/tokens.css";
+@import "@zeluizr/icons/movimiento.css";
+
+/* zeluizr.com, quadro 90.1 do Figma (página 90 · Sites pessoais).
+   Noite do Atacama: fundo quase preto com estrelas, um brilho azul embaixo à direita e
+   ladrilhos que somem em direção ao meio. Só a fonte do sistema (--fonte), sem web font. */
+:root {
+  color-scheme: dark;
+  --zr-noche: #050709;
+  --zr-texto: #fff;
+  --zr-suave: rgb(255 255 255 / 0.68);
+  --zr-linea: rgb(255 255 255 / 0.14);
+  --zr-borde: rgb(255 255 255 / 0.24);
+  --zr-enlace: #8ccae8;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--zr-noche);
+}
+body {
+  margin: 0;
+  color: var(--zr-texto);
+  font-family: var(--fonte);
+  font-size: 15px;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: var(--zr-enlace);
+  text-underline-offset: 3px;
+}
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--zr-enlace);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ---------- fundo fixo ---------- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgb(13 27 42 / 0.55), transparent 70%),
+    url("./assets/cielo.svg") center / cover no-repeat,
+    var(--zr-noche);
+}
+body::after {
+  content: "";
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  width: min(960px, 100vw);
+  aspect-ratio: 960 / 540;
+  background: url("./assets/ladrillos.svg") right bottom / contain no-repeat;
+  -webkit-mask-image: linear-gradient(to left, #000 30%, transparent);
+  mask-image: linear-gradient(to left, #000 30%, transparent);
+  pointer-events: none;
+}
+
+/* ---------- folha ---------- */
+.hoja {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  width: min(880px, 100% - 40px);
+  margin: 0 auto;
+  padding-block: 120px 380px;
+}
+.contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.encabezado {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+}
+.monograma {
+  width: 64px;
+  height: 64px;
+}
+.encabezado-texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.encabezado h1 {
+  font-size: 36px;
+  line-height: 42px;
+  font-weight: 700;
+}
+.bajada {
+  color: var(--zr-suave);
+  font-size: 17px;
+  line-height: 24px;
+}
+.enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+  font-weight: 500;
+}
+.enlaces a {
+  text-decoration: none;
+}
+.enlaces a:hover {
+  text-decoration: underline;
+}
+
+.seccion {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: var(--s-8);
+  padding-top: var(--s-6);
+  border-top: 1px solid var(--zr-linea);
+}
+.seccion h2 {
+  color: var(--zr-suave);
+  font-size: 12px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.seccion-contenido {
+  color: var(--zr-suave);
+}
+.perfil {
+  color: var(--zr-texto);
+  font-size: 17px;
+  line-height: 28px;
+}
+
+.cargos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-8);
+}
+.cargo-titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-4);
+}
+.cargo h3 {
+  color: var(--zr-texto);
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 600;
+}
+.periodo {
+  font-family: var(--fonte-mono);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.rol {
+  margin-top: 2px;
+  color: var(--zr-enlace);
+}
+.puntos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: var(--s-3);
+}
+.puntos li {
+  position: relative;
+  padding-left: var(--s-4);
+}
+.puntos li::before {
+  content: "·";
+  position: absolute;
+  left: 2px;
+}
+
+/* ---------- pé ---------- */
+.pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-4);
+  padding-top: var(--s-6);
+  border-top: 1px solid var(--zr-linea);
+  color: var(--zr-suave);
+  font-size: 13px;
+}
+.ecosistema a {
+  font-weight: 600;
+  text-decoration: underline;
+}
+.selector-idioma {
+  position: relative;
+}
+.selector-idioma summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--h-md);
+  padding: 6px 10px;
+  border: 1px solid var(--zr-borde);
+  border-radius: var(--r-control);
+  color: var(--zr-texto);
+  list-style: none;
+  cursor: pointer;
+  transition: border-color var(--movimiento-normal);
+}
+.selector-idioma summary::-webkit-details-marker {
+  display: none;
+}
+.selector-idioma summary:hover {
+  border-color: var(--zr-suave);
+}
+.selector-chevron {
+  transition: transform var(--movimiento-normal) cubic-bezier(0.2, 0, 0, 1);
+}
+.selector-idioma[open] .selector-chevron {
+  transform: rotate(180deg);
+}
+.selector-idioma ul {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + var(--s-2));
+  min-width: 100%;
+  padding: var(--s-1);
+  background: var(--zr-noche);
+  border: 1px solid var(--zr-borde);
+  border-radius: var(--r-control);
+}
+.selector-idioma li a {
+  display: block;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-6);
+  color: var(--zr-texto);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.selector-idioma li a:hover,
+.selector-idioma li a[aria-current="true"] {
+  background: var(--zr-linea);
+}
+
+.error {
+  gap: var(--s-4);
+}
+
+/* ---------- celular ---------- */
+@media (max-width: 767px) {
+  .hoja {
+    gap: 40px;
+    width: calc(100% - 40px);
+    padding-block: 48px 220px;
+  }
+  .contenido {
+    gap: 40px;
+  }
+  .monograma {
+    width: 48px;
+    height: 48px;
+  }
+  .encabezado h1 {
+    font-size: 26px;
+    line-height: 32px;
+  }
+  .bajada {
+    font-size: 15px;
+  }
+  .seccion {
+    grid-template-columns: 1fr;
+    gap: var(--s-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
