@@ -14,7 +14,8 @@ export const links: LinksFunction = () => [
  * nativo). O documento sai sem <Scripts />: zero JS no navegador.
  */
 export function Layout({ children }: { children: React.ReactNode }) {
-  const lang = codigoDeRuta(useLocation().pathname);
+  // O código BCP 47 do idioma da rota: es, pt-BR ou en.
+  const lang = contenido(codigoDeRuta(useLocation().pathname)).lang;
   return (
     <html lang={lang}>
       <head>
