@@ -45,3 +45,7 @@ TypeScript, React, Node, GraphQL, VTEX IO, Shopify, Adobe Commerce, Tiendanube, 
 ## Contacto
 
 Para hablar de un proyecto, escribe a hablecon@commente.me o usa el formulario de [commente.me](https://www.commente.me).
+
+## Este sitio
+
+[zeluizr.com](https://zeluizr.com) sale de este mismo repositorio: React Router con render en el servidor y sin JavaScript en el navegador, en español, portugués e inglés. `pnpm dev` para trabajar y `pnpm build && pnpm start` para probarlo como en producción.

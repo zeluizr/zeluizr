@@ -1,0 +1,37 @@
+{
+	"name": "zeluizr",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "react-router dev",
+		"build": "react-router build",
+		"start": "react-router-serve ./build/server/index.js",
+		"typecheck": "react-router typegen && tsc"
+	},
+	"dependencies": {
+		"@react-router/node": "^7.18.3",
+		"@react-router/serve": "^7.18.3",
+		"@zeluizr/icons": "^2.0.0",
+		"@zeluizr/tokens": "^2.0.0",
+		"isbot": "^5.1.44",
+		"react": "^19.2.7",
+		"react-dom": "^19.2.7",
+		"react-router": "^7.18.3"
+	},
+	"devDependencies": {
+		"@react-router/dev": "^7.18.3",
+		"@types/node": "^22",
+		"@types/react": "^19",
+		"@types/react-dom": "^19",
+		"railway": "^3.17.0",
+		"typescript": "^5.9.3",
+		"vite": "^6.4.4",
+		"vite-tsconfig-paths": "^5.1.4"
+	},
+	"pnpm": {
+		"overrides": {
+			"browserslist": "^4.28.7",
+			"qs": "^6.16.0"
+		}
+	}
+}

@@ -1,0 +1,46 @@
+# Gate do repositório em todo push e pull request de dev e main.
+# Mesmas versões do build do Railway (railpack): Node 24 e pnpm 9.15.9.
+name: ci
+
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+    branches: [dev, main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    name: tipos e build de produção
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.9
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      # Os pacotes @zeluizr são privados no npm: o .npmrc lê o token do segredo NPM_TOKEN.
+      - run: pnpm install --frozen-lockfile
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - run: pnpm typecheck
+      - run: pnpm build
+        env:
+          NODE_ENV: production
+      # O mesmo processo que o Railway sobe: /healthz e a home precisam responder 200.
+      - name: healthcheck do build
+        run: |
+          PORT=3000 NODE_ENV=production pnpm start &
+          for i in $(seq 1 30); do curl -sf localhost:3000/healthz >/dev/null && break; sleep 1; done
+          curl -sf localhost:3000/healthz
+          curl -sf -o /dev/null localhost:3000/
